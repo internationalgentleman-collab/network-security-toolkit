@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetGuard - Network Security Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🛡️ NetGuard Dashboard</h1>
+            <div class="status-bar">
+                <span id="connection-status" class="status-indicator">●</span>
+                <span id="uptime">Uptime: 0s</span>
+            </div>
+        </header>
+
+        <!-- System Status Cards -->
+        <div class="grid-row">
+            <div class="card">
+                <h2>System Status</h2>
+                <div class="status-grid">
+                    <div>
+                        <strong>Interface:</strong> <span id="interface">-</span>
+                    </div>
+                    <div>
+                        <strong>Local IP:</strong> <span id="local-ip">-</span>
+                    </div>
+                    <div>
+                        <strong>Scanning:</strong> <span id="scan-status" class="badge">Idle</span>
+                    </div>
+                    <div>
+                        <strong>Monitoring:</strong> <span id="monitor-status" class="badge">Off</span>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button id="scan-btn" class="btn btn-primary">Scan Network</button>
+                    <button id="monitor-btn" class="btn btn-success">Start Monitoring</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Quick Stats</h2>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-value" id="device-count">0</div>
+                        <div class="stat-label">Devices</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value alert" id="alert-count">0</div>
+                        <div class="stat-label">Alerts</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="blocked-count">0</div>
+                        <div class="stat-label">Blocked</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Discovered Devices -->
+        <div class="card">
+            <h2>Discovered Devices</h2>
+            <div class="table-container">
+                <table id="devices-table">
+                    <thead>
+                        <tr>
+                            <th>IP Address</th>
+                            <th>MAC Address</th>
+                            <th>Hostname</th>
+                            <th>Method</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="devices-body">
+                        <tr>
+                            <td colspan="5" class="empty">No devices discovered yet. Click "Scan Network" to start.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Security Alerts -->
+        <div class="card">
+            <h2>Security Alerts</h2>
+            <div id="alerts-container" class="alerts-list">
+                <p class="empty">No security alerts. Monitoring is active.</p>
+            </div>
+        </div>
+
+        <!-- Traffic Statistics -->
+        <div class="card">
+            <h2>Network Traffic</h2>
+            <canvas id="traffic-chart"></canvas>
+        </div>
+
+        <!-- Blocked Devices -->
+        <div class="card">
+            <h2>Blocked Devices</h2>
+            <div id="blocked-devices-list" class="blocked-list">
+                <p class="empty">No devices blocked.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
